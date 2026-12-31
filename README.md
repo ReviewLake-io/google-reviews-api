@@ -65,7 +65,8 @@ await client.locations.create({
 });
 
 // Most listings load within a few minutes. Then:
-for await (const review of client.reviews.iterate({ client_reference_id: "cafe-001", publisher: "maps.google.com" })) {
+const reviews = client.reviews.iterate({ client_reference_id: "cafe-001", publisher: "maps.google.com" });
+for await (const review of reviews) {
   console.log(review.posted_at, review.rating, review.text);
 }
 ```
