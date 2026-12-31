@@ -42,7 +42,7 @@ client.locations.create(
     history_months=12,
 )
 
-# Most listings load within a few minutes. Then:
+# Past reviews load in the background: minutes, or up to 40 for a large business. Then:
 for review in client.reviews.iterate(client_reference_id="cafe-001", publisher="maps.google.com"):
     print(review["posted_at"], review["rating"], review["text"])
 ```
@@ -64,7 +64,7 @@ await client.locations.create({
   history_months: 12,
 });
 
-// Most listings load within a few minutes. Then:
+// Past reviews load in the background: minutes, or up to 40 for a large business. Then:
 const reviews = client.reviews.iterate({ client_reference_id: "cafe-001", publisher: "maps.google.com" });
 for await (const review of reviews) {
   console.log(review.posted_at, review.rating, review.text);

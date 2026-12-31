@@ -92,6 +92,13 @@ test("webhook saves new reviews", async () => {
   assert.deepEqual(await post(event), { status: 200, saved: ["rev_1"] });
 });
 
+test("webhook takes an event with 100 long reviews", async () => {
+  const reviews = Array.from({ length: 100 }, (_, i) => review(`rev_${i}`, { text: "Long review. ".repeat(200) }));
+  const { status, saved } = await post({ event_type: "reviews.new", data: { reviews, has_more: false } });
+  assert.equal(status, 200);
+  assert.equal(saved.length, 100);
+});
+
 test("webhook accepts events without reviews", async () => {
   assert.deepEqual(await post({ event_type: "ping", data: {} }), { status: 200, saved: [] });
 });

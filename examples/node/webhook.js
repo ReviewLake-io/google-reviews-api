@@ -9,7 +9,9 @@ import { parseEvent, ReviewLake } from "reviewlake";
 
 export function createApp({ client, secret, save }) {
   const app = express();
-  app.post("/hooks/reviewlake", express.raw({ type: "application/json" }), (req, res) => {
+  // An event carries up to 100 reviews, which can be more than Express's default limit of 100 KB.
+  const body = express.raw({ type: "application/json", limit: "5mb" });
+  app.post("/hooks/reviewlake", body, (req, res) => {
     let event;
     try {
       event = parseEvent(req.body, req.get("ReviewLake-Signature"), secret);
@@ -34,5 +36,5 @@ async function saveReview(review) {
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const secret = process.env.REVIEWLAKE_WEBHOOK_SECRET;
   if (!secret) throw new Error("Set REVIEWLAKE_WEBHOOK_SECRET.");
-  createApp({ client: new ReviewLake(), secret, save: saveReview }).listen(8000);
+  createApp({ client: new ReviewLake(), secret, save: saveReview }).listen(process.env.PORT ?? 8000);
 }
